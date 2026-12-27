@@ -74,6 +74,12 @@ INSTALLED_APPS = [
     'posts',  # <-- обязательно добавь до создания моделей!
 ]
 ```
+**Мини-шпаргалка по типам полей из JSON в ТЗ:**
+* Короткая строка (`"title": "..."`) → `models.CharField(max_length=200)`
+* Длинный текст (`"text": "..."`) → `models.TextField()`
+* Слаг (`"slug": "math-1"`) → `models.SlugField(unique=True)`
+* Целое число (`"year": 2024`) → `models.IntegerField()`
+* Дата/время (`"pub_date": "..."`) → `models.DateTimeField(auto_now_add=True)`
 
 **3. Опиши модели в `<приложение_с_моделями>/models.py` по схеме из Шага 0:**
 *(Строка `from django.db import models` в файле уже есть)*
