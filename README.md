@@ -76,12 +76,9 @@ INSTALLED_APPS = [
 ```
 
 **3. Опиши модели в `<приложение_с_моделями>/models.py` по схеме из Шага 0:**
+*(Строка `from django.db import models` в файле уже есть)*
 ```python
-from django.contrib.auth import get_user_model
 from django.db import models
-
-User = get_user_model()
-
 
 class Group(models.Model):  # Модель-справочник
     title = models.CharField(max_length=200)
@@ -91,12 +88,11 @@ class Group(models.Model):  # Модель-справочник
     def __str__(self):
         return self.title
 
-
 class Post(models.Model):  # Основная модель
     text = models.TextField()
     pub_date = models.DateTimeField(auto_now_add=True)
     author = models.ForeignKey(
-        User, on_delete=models.CASCADE, related_name='posts'
+        'auth.User', on_delete=models.CASCADE, related_name='posts'
     )
     group = models.ForeignKey(
         Group, on_delete=models.SET_NULL,
@@ -106,10 +102,9 @@ class Post(models.Model):  # Основная модель
     def __str__(self):
         return self.text[:15]
 
-
 class Comment(models.Model):  # Вложенная модель
     author = models.ForeignKey(
-        User, on_delete=models.CASCADE, related_name='comments'
+        'auth.User', on_delete=models.CASCADE, related_name='comments'
     )
     post = models.ForeignKey(
         Post, on_delete=models.CASCADE, related_name='comments'
@@ -129,6 +124,7 @@ python manage.py makemigrations
 python manage.py migrate
 ```
 *(После этого переходи к созданию приложения `api`, регистрации моделей в `admin.py` в **Шаге 2** и подключению DRF в **Шаге 3**.)*
+
 
 Теперь **обязательно перейди в папку, где лежит `manage.py`**, и создай приложение **`api`** (если его ещё нет):
 ```bash
